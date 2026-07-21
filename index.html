@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop Toolbar Challenge - Microsoft Word Learning Game</title>
+    <meta name="description" content="Game interaktif pembelajaran toolbar Microsoft Word untuk siswa kelas 10 TKJ dengan fitur drag and drop & gesture control.">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- MediaPipe Libraries for Optional Camera Hand Tracking -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- Particle Canvas Overlay for Victory Explosions -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Virtual Hand Cursor for MediaPipe Gesture Drag -->
+    <div id="virtual-cursor" class="virtual-cursor"></div>
+
+    <!-- Application Top Navigation Bar -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-icon">W</div>
+            <div>
+                <h1 class="brand-title">Toolbar Challenge</h1>
+            </div>
+            <span class="brand-badge">MS Word Learning</span>
+        </div>
+
+        <div class="nav-actions">
+            <button id="btn-study-guide" class="btn btn-secondary" title="Kamus Toolbar Word">
+                📖 Kamus Toolbar
+            </button>
+            <button id="btn-toggle-cam" class="btn btn-secondary" title="Aktifkan Kontrol Gesture Kamera (MediaPipe)">
+                📷 Gesture Cam
+            </button>
+            <button id="btn-toggle-sound" class="btn-icon active" title="Suara: Aktif">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container">
+
+        <!-- ===================================================================
+             1. START SCREEN / MAIN MENU
+             =================================================================== -->
+        <section id="start-screen" class="screen active">
+            <div class="hero">
+                <span class="hero-tag">🎮 Media Pembelajaran Interaktif</span>
+                <h2 class="hero-title">Kuasai Toolbar Microsoft Word Sambil Bermain!</h2>
+                <p class="hero-subtitle">
+                    Tarik dan letakkan ikon toolbar Microsoft Word ke fungsi deskripsi yang sesuai. 
+                    Uji kecepatan, ketepatan, dan tingkatkan pemahaman praktismu!
+                </p>
+            </div>
+
+            <!-- Game Mode Cards -->
+            <div class="modes-grid">
+
+                <!-- Mode Pemula -->
+                <div class="mode-card" data-mode="pemula">
+                    <span class="mode-badge">Level 1</span>
+                    <h3 class="mode-card-title">Mode Pemula</h3>
+                    <p class="mode-card-desc">Cocok untuk latihan awal mengenal nama dan fungsi ikon dasar.</p>
+                    <ul class="mode-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            5 Soal Pilihan
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Tanpa Batasan Waktu
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Tersedia 3 Petunjuk
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary btn-start-mode">Mulai Pemula</button>
+                    <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
+                        Rekor: <span id="high-pemula">0 Poin</span>
+                    </div>
+                </div>
+
+                <!-- Mode Normal -->
+                <div class="mode-card" data-mode="normal">
+                    <span class="mode-badge">Level 2</span>
+                    <h3 class="mode-card-title">Mode Normal</h3>
+                    <p class="mode-card-desc">Tantangan standar pembelajaran kelas dengan timer waktu.</p>
+                    <ul class="mode-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            10 Soal Beragam
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Timer 90 Detik
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Feedback Langsung
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary btn-start-mode">Mulai Normal</button>
+                    <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
+                        Rekor: <span id="high-normal">0 Poin</span>
+                    </div>
+                </div>
+
+                <!-- Mode Tantangan -->
+                <div class="mode-card" data-mode="tantangan">
+                    <span class="mode-badge">Level 3</span>
+                    <h3 class="mode-card-title">Mode Tantangan</h3>
+                    <p class="mode-card-desc">Uji kecepatan ekstra cepat untuk para juara kelas TKJ!</p>
+                    <ul class="mode-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            15 Soal Lengkap
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Timer Cepat (60 Detik)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            Tanpa Bantuan Petunjuk
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary btn-start-mode">Mulai Tantangan</button>
+                    <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
+                        Rekor: <span id="high-tantangan">0 Poin</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             2. GAMEPLAY SCREEN
+             =================================================================== -->
+        <section id="game-screen" class="screen">
+
+            <!-- Game Controls Header -->
+            <div class="game-header">
+                <div class="stat-box">
+                    <span class="stat-label">Skor Kamu</span>
+                    <span id="score-display" class="stat-value">0</span>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-label">Combo Streak</span>
+                    <span id="streak-display" class="stat-value">0x</span>
+                </div>
+
+                <div class="timer-container">
+                    <div style="display:flex; justify-shadow:space-between; align-items:center;">
+                        <span class="stat-label">Sisa Waktu</span>
+                        <span id="timer-text" style="font-size:0.85rem; font-weight:700; color:#cbd5e1;">60s</span>
+                    </div>
+                    <div class="timer-bar-bg">
+                        <div id="timer-fill" class="timer-bar-fill"></div>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <span id="mode-badge" class="hero-tag" style="margin-bottom:0;">Mode Normal</span>
+                    <button id="btn-hint" class="btn btn-secondary" style="font-size:0.85rem; display:none;">💡 Petunjuk (3)</button>
+                    <button id="btn-home" class="btn btn-secondary" style="font-size:0.85rem;">🏠 Menu Utama</button>
+                </div>
+            </div>
+
+            <!-- Drag & Drop Workspace -->
+            <div class="game-workspace">
+                
+                <!-- Left Column: Toolbar Ikon Draggables -->
+                <div class="toolbar-panel">
+                    <h3 class="panel-title">
+                        <span>Ikon Toolbar Word</span>
+                        <span style="font-size:0.8rem; font-weight:400; color:var(--text-muted);">Tarik ikon ke kanan 👉</span>
+                    </h3>
+                    <div id="draggables-container" class="draggables-container">
+                        <!-- Rendered by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Deskripsi Fungsi Drop Targets -->
+                <div class="target-panel">
+                    <h3 class="panel-title">
+                        <span>Fungsi & Deskripsi</span>
+                        <span style="font-size:0.8rem; font-weight:400; color:var(--text-muted);">Lepaskan ikon di kotak yang pas</span>
+                    </h3>
+                    <div id="targets-container" class="targets-container">
+                        <!-- Rendered by JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Floating Camera Preview (MediaPipe Hands Gesture Tracking) -->
+    <div id="cam-preview" class="cam-preview-container">
+        <div class="cam-header">
+            <span>📷 Gesture Control Active</span>
+            <span style="font-size:0.65rem; opacity:0.8;">Cubit untuk Drag</span>
+        </div>
+        <div class="cam-video-wrapper">
+            <video id="cam-video" playsinline></video>
+            <canvas id="cam-canvas" width="320" height="240"></canvas>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL 1: RESULT / VICTORY / GAMEOVER
+         =================================================================== -->
+    <div id="result-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div id="modal-icon" class="modal-icon victory">🏆</div>
+            <h2 id="modal-title" class="modal-title">Luar Biasa!</h2>
+            
+            <div id="star-rating" class="star-rating">⭐⭐⭐</div>
+
+            <div class="modal-body">
+                <div class="results-stats">
+                    <div class="res-stat-item">
+                        <span id="res-score" class="res-stat-val">120</span>
+                        <span class="res-stat-lbl">Total Skor</span>
+                    </div>
+                    <div class="res-stat-item">
+                        <span id="res-accuracy" class="res-stat-val">100%</span>
+                        <span class="res-stat-lbl">Akurasi</span>
+                    </div>
+                    <div class="res-stat-item">
+                        <span id="res-time" class="res-stat-val">34s</span>
+                        <span class="res-stat-lbl">Waktu Solusi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:12px; justify-content:center;">
+                <button id="btn-restart" class="btn btn-primary">🔄 Main Lagi</button>
+                <button id="btn-modal-menu" class="btn btn-secondary">🏠 Menu Utama</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         MODAL 2: STUDY GUIDE / TOOLBAR DICTIONARY
+         =================================================================== -->
+    <div id="study-guide-modal" class="modal-overlay">
+        <div class="modal-card study-guide-modal">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+                <h2 class="modal-title" style="font-size:1.5rem; margin-bottom:0;">📖 Kamus Toolbar Microsoft Word</h2>
+                <button id="btn-close-study" class="btn-icon">✕</button>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">
+                Pelajari nama ikon, fungsi, serta kombinasi tombol pintas (shortcut) untuk persiapan pembelajaran di kelas TKJ.
+            </p>
+
+            <div id="study-guide-grid" class="study-guide-grid">
+                <!-- Rendered dynamically from Toolbar Database -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Logic Modules -->
+    <script src="audio.js"></script>
+    <script src="data.js"></script>
+    <script src="hand-tracking.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
