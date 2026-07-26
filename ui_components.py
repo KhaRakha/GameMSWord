@@ -98,6 +98,8 @@ class IconCard:
         sym_surf = self.font_sym.render(self.symbol, True, WHITE)
         sym_r = sym_surf.get_rect(center=sym_rect.center)
         surface.blit(sym_surf, sym_r)
+        if self.id == "strikethrough":
+            pygame.draw.line(surface, WHITE, (sym_r.left - 2, sym_r.centery), (sym_r.right + 2, sym_r.centery), 3)
 
         # Name Text
         name_surf = self.font_title.render(self.name, True, TEXT_DARK)
@@ -153,6 +155,8 @@ class DropSlot:
             s = f.render(self.matched_item["symbol"], True, WHITE)
             sr = s.get_rect(center=box_rect.center)
             surface.blit(s, sr)
+            if self.matched_item.get("id") == "strikethrough":
+                pygame.draw.line(surface, WHITE, (sr.left - 2, sr.centery), (sr.right + 2, sr.centery), 3)
         else:
             pygame.draw.rect(surface, (241, 245, 249), box_rect, border_radius=8)
             pygame.draw.rect(surface, (203, 213, 225), box_rect, width=2, border_radius=8)

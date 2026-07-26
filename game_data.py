@@ -33,6 +33,16 @@ TOOLBAR_ITEMS = [
         "color": (39, 174, 96)
     },
     {
+        "id": "strikethrough",
+        "name": "Strikethrough",
+        "symbol": "ab",
+        "tab": "Home",
+        "description": "Memberikan garis coretan horizontal di tengah teks",
+        "shortcut": "Alt + K",
+        "hint": "Digunakan untuk menandai teks yang direvisi atau dibatalkan.",
+        "color": (231, 76, 60)
+    },
+    {
         "id": "save",
         "name": "Save",
         "symbol": "💾",

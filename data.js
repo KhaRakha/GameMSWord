@@ -36,9 +36,9 @@ const TOOLBAR_DATABASE = [
         tab: "Home",
         group: "Font",
         shortcut: "Alt + K",
-        description: "Memberikan garis coretan vertikal di tengah teks",
+        description: "Memberikan garis coretan horizontal di tengah teks",
         hint: "Digunakan untuk menandai teks yang direvisi atau dibatalkan.",
-        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M10 19h4v-3h-4v3zM5 4v3h5v3h4V7h5V4H5zM3 14h18v-2H3v2z"/></svg>`
+        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M9.5 10v7h-1.5v-1.2c-.6.9-1.6 1.4-2.7 1.4-2.1 0-3.8-1.6-3.8-3.7 0-2.1 1.7-3.7 3.8-3.7 1.1 0 2.1.5 2.7 1.4V10h1.5zm-4 2.2c-1.2 0-2.1.9-2.1 2.1 0 1.2.9 2.1 2.1 2.1 1.2 0 2.1-.9 2.1-2.1 0-1.2-.9-2.1-2.1-2.1zM13 6h1.7v4.2c.6-.9 1.6-1.4 2.7-1.4 2.1 0 3.8 1.6 3.8 3.7 0 2.1-1.7 3.7-3.8 3.7-1.1 0-2.1-.5-2.7-1.4V17H13V6zm4.3 6.2c-1.2 0-2.1.9-2.1 2.1 0 1.2.9 2.1 2.1 2.1 1.2 0 2.1-.9 2.1-2.1 0-1.2-.9-2.1-2.1-2.1zM2 11h20v2H2z"/></svg>`
     },
     {
         id: "subscript",
