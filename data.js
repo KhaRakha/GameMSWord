@@ -61,26 +61,6 @@ const TOOLBAR_DATABASE = [
         svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M5.82 8.5L9 14.23 12.18 8.5h2.64L10.3 16l4.64 7.5h-2.67L9 17.65 5.73 23.5H3.06L7.7 16 3.18 8.5h2.64zm13.1-4.5h3.08v1.36l-1.92 2.15v.06h1.96V9h-3.32V7.75l1.92-2.19v-.06h-1.72V4z"/></svg>`
     },
     {
-        id: "font_color",
-        name: "Font Color",
-        tab: "Home",
-        group: "Font",
-        shortcut: "Alt + H + FC",
-        description: "Mengubah warna huruf/teks yang dipilih",
-        hint: "Ikon ini memiliki huruf 'A' dengan garis warna di bawahnya.",
-        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M0 20h24v4H0z" fill="#e74c3c"/><path d="M11 3L5.5 17h2.25l1.12-3h6.25l1.12 3h2.25L13 3h-2zm-1.38 9L12 5.67 14.38 12H9.62z"/></svg>`
-    },
-    {
-        id: "text_highlight",
-        name: "Text Highlight Color",
-        tab: "Home",
-        group: "Font",
-        shortcut: "Alt + H + I",
-        description: "Memberi latar belakang warna pada teks (seperti penanda stabilo)",
-        hint: "Ikon ini berbentuk pena stabilo atau penanda latar warna.",
-        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M18.5 2.5L21.5 5.5l-9 9H9.5v-3l9-9zM3 18h18v3H3v-3z" fill="#f1c40f"/><path d="M6 14l3 3H3v-3h3z"/></svg>`
-    },
-    {
         id: "align_left",
         name: "Align Left",
         tab: "Home",
@@ -141,16 +121,6 @@ const TOOLBAR_DATABASE = [
         svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M2 17h2v.5H3v1h1v.5H2v1h3v-4H2v1zm1-9h1V4H2v1h1v3zm-1 3h1.8L2 13.1v.9h3v-1H3.2L5 10.9V10H2v1zm5-6v2h14V5H7zm0 14h14v-2H7v2zm0-6h14v-2H7v2z"/></svg>`
     },
     {
-        id: "line_spacing",
-        name: "Line Spacing",
-        tab: "Home",
-        group: "Paragraph",
-        shortcut: "Alt + H + K",
-        description: "Mengatur jarak regangan antar baris kalimat dalam paragraf",
-        hint: "Menentukan apakah spasi 1.0, 1.5, atau 2.0 (Double Space).",
-        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M6 7h2.5L5 3.5 1.5 7H4v10H1.5L5 20.5 8.5 17H6V7zm4-2v2h12V5H10zm0 14h12v-2H10v2zm0-6h12v-2H10v2z"/></svg>`
-    },
-    {
         id: "insert_table",
         name: "Insert Table",
         tab: "Insert",
@@ -200,54 +170,4 @@ const TOOLBAR_DATABASE = [
         hint: "Dilambangkan dengan panah melengkung ke arah kanan.",
         svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg>`
     },
-    {
-        id: "find_replace",
-        name: "Find & Replace",
-        tab: "Home",
-        group: "Editing",
-        shortcut: "Ctrl + H",
-        description: "Mencari kata tertentu dan menggantinya dengan kata lain secara otomatis",
-        hint: "Ikon berbentuk kaca pembesar dengan kertas atau panah ganti.",
-        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>`
-    },
-    {
-        id: "page_break",
-        name: "Page Break",
-        tab: "Insert",
-        group: "Pages",
-        shortcut: "Ctrl + Enter",
-        description: "Mengakhiri halaman saat ini dan langsung berpindah ke halaman baru",
-        hint: "Pemisah halaman agar bab baru selalu mulai di lembar terpisah.",
-        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M3 6h18v2H3V6zm0 10h18v2H3v-2zm0-5h18v2H3v-2z" fill-dasharray="2 2"/></svg>`
-    },
-    {
-        id: "header_footer",
-        name: "Header & Footer",
-        tab: "Insert",
-        group: "Header & Footer",
-        shortcut: "Alt + N + H",
-        description: "Menambahkan catatan atau nomor halaman di bagian margin atas & bawah dokumen",
-        hint: "Digunakan untuk menaruh nomor halaman atau judul buku di tiap lembar.",
-        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 2v3H5V5h14zm0 14H5v-3h14v3z"/></svg>`
-    },
-    {
-        id: "margins",
-        name: "Margins",
-        tab: "Layout",
-        group: "Page Setup",
-        shortcut: "Alt + P + M",
-        description: "Mengatur jarak jangkauan batas kosong di tepi atas, bawah, kiri, dan kanan kertas",
-        hint: "Ukuran standar biasanya Normal (2.54 cm) atau Narrow (1.27 cm).",
-        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 14H7V7h10v10z"/></svg>`
-    },
-    {
-        id: "orientation",
-        name: "Orientation",
-        tab: "Layout",
-        group: "Page Setup",
-        shortcut: "Alt + P + O",
-        description: "Mengubah tata letak arah lembar dokumen antara Tegak (Portrait) atau Miring (Landscape)",
-        hint: "Menentukan posisi kertas berdiri tinggi atau melebar menyamping.",
-        svg: `<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M6 3h12c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2zm0 2v14h12V5H6z"/></svg>`
-    }
 ];
